@@ -4,7 +4,7 @@ lang: fr
 
 # HATEOAS + SPA, a LOVE(OAS) story 💘
 
-*Alice (back, Spring Boot) et John (front, Angular) construisent **ClubHub**, l'app de gestion d'un complexe multisport. Une relation compliquée, en 5 disputes.*
+*Alice (back, Spring Boot) et Bernard (front, Angular) construisent **ClubHub**, l'app de gestion d'un complexe multisport. Une relation compliquée, en 5 disputes.*
 
 Périmètre de démo : **racine de l'API + Salles + Réservations + Équipements**. Compétitions et Licences restent en bonus (cf `demos/ffats/README.md`).
 
@@ -14,10 +14,10 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 
 ## Prologue : La rencontre (intro)
 
-- **La scène** : réunion d'archi pour ClubHub. Alice prononce le mot « HATEOAS ». John cherche la sortie de secours.
+- **La scène** : réunion d'archi pour ClubHub. Alice prononce le mot « HATEOAS ». Bernard cherche la sortie de secours.
 - **Une seule slide théorique** : le modèle de maturité de Richardson.
   - Alice : « Notre API est RESTful. »
-  - John : « Niveau 2, à tout casser. »
+  - Bernard : « Niveau 2, à tout casser. »
 - HATEOAS en une phrase : le serveur dit au client ce qu'il peut faire ensuite.
 - **Le contrat du couple** : HAL (`_links`, `_embedded`), HAL-FORMS (`_templates`) et ProblemDetails pour les erreurs.
 - **Présentation de ClubHub** : 6 rôles (visiteur, adhérent, coach, gestionnaire, arbitre, admin), des salles, des réservations et du matériel.
@@ -27,9 +27,9 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 
 ## Chapitre 1 : Premier rendez-vous, liens, découvrabilité et `_embedded`
 
-- **Le bug** : Alice réorganise l'API, et `/api/terrains/{id}` devient `/api/sites/{id}/salles/{id}/terrains/{id}`. Vendredi, 17h. Les URLs codées en dur de John cassent en prod.
+- **Le bug** : Alice réorganise l'API, et `/api/terrains/{id}` devient `/api/sites/{id}/salles/{id}/terrains/{id}`. Vendredi, 17h. Les URLs codées en dur de Bernard cassent en prod.
 - **La dispute** :
-  - John : « Tu as changé l'URL ! »
+  - Bernard : « Tu as changé l'URL ! »
   - Alice : « Tu n'étais pas censé la connaître. »
 - **Le fix** :
   - `GET /api` renvoie les points d'entrée selon le rôle, et le menu Angular est construit **entièrement** à partir de cette racine
@@ -37,7 +37,7 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
   - `httpResource()` : un signal d'URL qui re-fetch tout seul
   - les routes Angular gardent l'état UI, les `_links` portent l'état serveur
 - **Démo avant/après** : le détail d'une salle, avec une URL en dur puis avec un lien suivi.
-- **La réplique (John a raison)** : « Pour afficher une salle et ses terrains, il me faut 1 + N appels. »
+- **La réplique (Bernard a raison)** : « Pour afficher une salle et ses terrains, il me faut 1 + N appels. »
 - **Le fix rapide : `_embedded`**
   - la salle embarque ses terrains dans `_embedded`, ce qui fait un seul appel
   - chaque ressource embarquée garde ses propres `_links`, avec ses propres permissions
@@ -52,9 +52,9 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 
 ## Chapitre 2 : On emménage ensemble, la pagination
 
-- **Le bug** : le fil des derniers résultats devient trop gros, et Alice passe de l'offset au curseur. Le `page * size` de John affiche des doublons, et « page 3 sur 12 » ne veut plus rien dire.
+- **Le bug** : le fil des derniers résultats devient trop gros, et Alice passe de l'offset au curseur. Le `page * size` de Bernard affiche des doublons, et « page 3 sur 12 » ne veut plus rien dire.
 - **La dispute** :
-  - John : « Tu changes le contrat sans prévenir ! »
+  - Bernard : « Tu changes le contrat sans prévenir ! »
   - Alice : « Le contrat, c'était `next`. C'est toi qui as fait le calcul. »
 - **Le fix** :
   - l'inventaire des équipements a des boutons `first` / `prev` / `next` / `last` pilotés par les liens
@@ -63,19 +63,19 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 - **Démo avant/après** : l'inventaire des équipements, puis le fil des résultats.
 - **La réplique** : le gestionnaire veut « page 7, filtrée sur les défibrillateurs du site Nord », dans une URL qu'il peut envoyer à un collègue.
   - où vit l'état de pagination et des filtres : query string ou store ?
-  - John veut la query string, Alice dit que le lien suffit
+  - Bernard veut la query string, Alice dit que le lien suffit
   - *teaser du chapitre 5*
 
 ---
 
 ## Chapitre 3 : Crise de confiance, les permissions
 
-- **Le bug** : John code `if (role === 'ADHERENT' && dateCreneau - now > 24h)` pour afficher « Annuler ». Le club décide de passer le délai à 48h.
-  - Alice change la règle, mais le front de John affiche toujours le bouton
+- **Le bug** : Bernard code `if (role === 'ADHERENT' && dateCreneau - now > 24h)` pour afficher « Annuler ». Le club décide de passer le délai à 48h.
+  - Alice change la règle, mais le front de Bernard affiche toujours le bouton
   - l'adhérent clique et prend une erreur
   - en plus, l'horloge du navigateur n'est pas celle du serveur
 - **La dispute** :
-  - John : « Qui t'a donné le droit de changer les règles ? »
+  - Bernard : « Qui t'a donné le droit de changer les règles ? »
   - Alice : « Qui t'a donné le droit de les copier ? »
 - **Le fix** :
   - l'action est affichée seulement si le `_link` ou le `_template` est présent
@@ -98,8 +98,8 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 
 - **Transition** : au chapitre 3, le `_template` est présent, donc l'action existe. Ici, le `_template` décrit ses champs, donc le formulaire existe.
 - **Le bug**, dans les deux sens :
-  - Alice rend le `motif` obligatoire dans le formulaire « refuser », mais celui de John l'ignore : des 400 en prod
-  - en plus, chaque contrôleur renvoie son propre format d'erreur (un `{ "message": … }` ici, un `{ "error": … }` là), et John parse au cas par cas
+  - Alice rend le `motif` obligatoire dans le formulaire « refuser », mais celui de Bernard l'ignore : des 400 en prod
+  - en plus, chaque contrôleur renvoie son propre format d'erreur (un `{ "message": … }` ici, un `{ "error": … }` là), et Bernard parse au cas par cas
 - **La dispute** :
   - « Ta validation est fausse. »
   - « Non, c'est la tienne. »
@@ -118,20 +118,20 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 - **La réplique (les beaux-parents débarquent)** : la designer veut le **planning hebdomadaire des salles**, avec une grille calendrier et du drag & drop.
   - Alice : « J'ajoute `widget: 'calendar-grid'` dans le template. »
   - le back choisit alors les widgets UI : c'est la ligne rouge
-  - démo honnête : ici, le générique craque, et John code du sur-mesure
+  - démo honnête : ici, le générique craque, et Bernard code du sur-mesure
 
 ---
 
 ## Chapitre 5 : Thérapie de couple, à qui appartient l'état ?
 
-- **Le bug** : John met les réservations en cache dans un store global. Le gestionnaire confirme une réservation dans un autre onglet. L'adhérent voit encore « Annuler » (avec des données périmées *et des liens périmés*), clique, et reçoit une **409 Conflict** au format ProblemDetails.
+- **Le bug** : Bernard met les réservations en cache dans un store global. Le gestionnaire confirme une réservation dans un autre onglet. L'adhérent voit encore « Annuler » (avec des données périmées *et des liens périmés*), clique, et reçoit une **409 Conflict** au format ProblemDetails.
 - **La dispute** :
   - Alice : « C'est moi la source de vérité. »
-  - John : « Alors pourquoi mon bouton met 400 ms à réagir ? Je veux de l'UI optimiste. »
+  - Bernard : « Alors pourquoi mon bouton met 400 ms à réagir ? Je veux de l'UI optimiste. »
 - **La séance de thérapie** :
   - les types d'état : serveur, client/UI, statique
   - l'état serveur appartient à Alice, avec ses liens
-  - l'état UI appartient à John (routes, filtres, sélection, query params)
+  - l'état UI appartient à Bernard (routes, filtres, sélection, query params)
   - les solutions actuelles et leurs limites
 - **Le fix** :
   - au départ, signals + `httpResource()`, sans store
@@ -139,7 +139,7 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
   - sur une 409, on recharge le lien `self` : les nouvelles actions arrivent avec les nouvelles données
   - réponse au teaser du chapitre 2 : où vit l'état de pagination et des filtres
 - **Démo** : ajout de ngrx-hateoas dans ClubHub. Bonus : on branche le module Compétitions « presque gratuitement ».
-- **La réplique** : pour le score live et l'UI optimiste, Alice et John sont d'accord : HATEOAS n'est pas le bon outil.
+- **La réplique** : pour le score live et l'UI optimiste, Alice et Bernard sont d'accord : HATEOAS n'est pas le bon outil.
 
 ---
 
@@ -162,7 +162,7 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
   - suivre les liens, pas les URLs
   - afficher ce que le back autorise
   - on passe de HATEOAS « client d'API » à HATEOAS « gestion d'état »
-- **Dernière slide** : Alice envoie `{"_links": {"self": …, "love": …}}`, et John sait quoi en faire.
+- **Dernière slide** : Alice envoie `{"_links": {"self": …, "love": …}}`, et Bernard sait quoi en faire.
 
 ---
 
@@ -173,8 +173,8 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 
 ## Fil conducteur visuel
 
-- **Chaque bug** : un `sequenceDiagram` mermaid Alice ↔ John.
-- **Chaque dispute** : un bloc ```` ```xkcd ```` (Alice et John en bonhommes bâtons, style xkcd).
+- **Chaque bug** : un `sequenceDiagram` mermaid Alice ↔ Bernard.
+- **Chaque dispute** : un bloc ```` ```xkcd ```` (Alice et Bernard en bonhommes bâtons, style xkcd).
 - **Gags récurrents** :
   - le déploiement du vendredi 17h
   - le badge « statut de la relation », mis à jour à chaque chapitre
