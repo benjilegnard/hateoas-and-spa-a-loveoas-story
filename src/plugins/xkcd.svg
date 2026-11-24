@@ -55,10 +55,35 @@
     <!--
       Stick figures, all 200x280, facing right (towards the other character),
       head centered at (100, 40), feet at y = 268.
-      The head is a separate symbol, so it can be animated on its own.
+      The head is a separate symbol, so it can be animated on its own,
+      with each character's accessory (it moves with the head).
     -->
-    <symbol id="xkcd-head" viewBox="0 0 200 280" overflow="visible">
+    <g id="xkcd-skull">
       <circle cx="100" cy="40" r="28" fill="none" stroke="currentColor" />
+    </g>
+
+    <!-- A (Alice): ponytail, on the back of the head (the left, as figures face right) -->
+    <symbol id="xkcd-head-a" viewBox="0 0 200 280" overflow="visible">
+      <use href="#xkcd-skull" />
+      <g class="xkcd-ponytail" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <!-- hair on the top and back of the skull -->
+        <path d="M74 30 Q84 8 108 12 Q90 14 80 34 Z" />
+        <!-- the tail, swinging down behind the head -->
+        <path d="M74 26 C56 22 44 46 54 76 C58 60 64 44 76 34 Z" />
+        <!-- hair tie -->
+        <circle cx="72" cy="28" r="5" />
+      </g>
+    </symbol>
+
+    <!-- B (Bernard): hat, symmetric so mirroring B doesn't matter -->
+    <symbol id="xkcd-head-b" viewBox="0 0 200 280" overflow="visible">
+      <use href="#xkcd-skull" />
+      <g class="xkcd-hat" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <!-- crown, a bit pinched at the top -->
+        <path d="M80 22 L82 -2 Q100 -8 118 -2 L120 22 Z" />
+        <!-- brim -->
+        <path d="M60 24 Q100 16 140 24" fill="none" stroke-width="6" />
+      </g>
     </symbol>
 
     <g id="xkcd-stick" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">

@@ -108,7 +108,7 @@ const figure = (speaker: Speaker): SVGGElement => {
   };
   group.append(
     svgElement("use", { class: "xkcd-body", href: "#xkcd-pose-idle", ...position }),
-    svgElement("use", { class: "xkcd-head", href: "#xkcd-head", ...position }),
+    svgElement("use", { class: "xkcd-head", href: `#xkcd-head-${speaker.toLowerCase()}`, ...position }),
   );
   return group;
 };

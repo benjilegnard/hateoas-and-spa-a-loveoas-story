@@ -169,6 +169,5 @@ On regarde, feature par feature, comment Angular moderne (signals, `resource()`,
 - enlever la partie "gestion d'erreurs" pour gagner du temps
 - parler de ngrx-hateoas
 - rappeler plus le thème du sport, améliorer les dialogues au démarrage de chaque partie
-- différentier les personnages cheveux/chapeau
 - ajouter l'image de chaque lors du kickoff initial
 
