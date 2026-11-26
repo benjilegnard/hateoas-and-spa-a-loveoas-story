@@ -266,7 +266,6 @@ Notes:
 Notes:
 - HAL : `_links`, `_embedded`
 - HAL-FORMS : `_templates`
-- ProblemDetails pour les erreurs (chapitre 4)
 - TODO
 
 
@@ -690,13 +689,13 @@ if (policy.peutAnnuler(user, resa)) model.add(...annuler...);
 Notes:
 - une seule fonction de policy, utilisée par le lien et par le contrôle
 - le front *montre*, le back *décide* : un bouton masqué n'est pas une protection
-- transition : et cette 403, elle ressemble à quoi ?
+- transition : le `_template` dit que l'action existe, mais il peut aussi décrire le formulaire
 - TODO
 
 
 ---
 ## Chapitre 4 : Présentation aux beaux-parents
-Formulaires et erreurs
+Formulaires
 
 Notes:
 - statut : présentation aux beaux-parents
@@ -712,30 +711,22 @@ sequenceDiagram
   participant A as Alice (Spring)
   Note over A: motif obligatoire dans « refuser »
   J->>A: POST /refus {}
-  A-->>J: 400 { "message": "motif requis" }
-  J->>A: POST /salles { capacite: -3 }
-  A-->>J: 400 { "error": "invalid" }
-  Note over J: un format par contrôleur 😩
+  A-->>J: 400 Bad Request 💥
+  Note over J: personne ne m'a prévenu 😩
 ```
 Notes:
 - le formulaire de Bernard ignore le nouveau champ : des 400 en prod
-- chaque contrôleur renvoie son propre format d'erreur
 - TODO
 
 
 ### Avant : Angular
-```typescript [|1-3|5-7]
+```typescript
 refusForm = new FormGroup({
   motif: new FormControl(''), // obligatoire ? personne ne m'a prévenu
 });
-
-catchError(err =>
-  of(err.error.message ?? err.error.error ?? 'Erreur inconnue')
-)
 ```
 Notes:
 - validation dupliquée (ou oubliée)
-- parsing des erreurs au cas par cas
 - TODO
 
 
@@ -797,53 +788,11 @@ Notes:
 - TODO
 
 
-### Le fix : Spring, ProblemDetail
-```java [|1-3|4-7|8]
-@ExceptionHandler(MethodArgumentNotValidException.class)
-ProblemDetail validation(MethodArgumentNotValidException ex) {
-  var problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-  problem.setProperty("errors", ex.getFieldErrors().stream()
-      .map(e -> Map.of("field", e.getField(),
-                       "message", e.getDefaultMessage()))
-      .toList());
-  return problem;
-}
-```
-Notes:
-- RFC 9457, `spring.mvc.problemdetails.enabled=true`
-- un seul format `application/problem+json` : `type`, `title`, `status`, `detail`, `instance`
-- par défaut, Spring ne met pas les erreurs par champ dans la réponse : extension `errors`
-- la 403 du ch. 3 et la 409 du ch. 5 utilisent le même format
-- TODO
-
-
-### Le fix : Angular, ProblemDetail
-```typescript [|2|4-5]
-export const problemInterceptor: HttpInterceptorFn = (req, next) => {
-  const problems = inject(ProblemStore);
-  return next(req).pipe(catchError((err: HttpErrorResponse) => {
-    problems.set(err.error as ProblemDetail);
-    return throwError(() => err.error);
-  }));
-};
-```
-```html
-<input [field]="refusForm.motif" />
-<span>{{ problems.forField('motif') }}</span>
-```
-Notes:
-- un seul intercepteur
-- les erreurs par champ sont mappées sur les champs du signal form généré
-- TODO : vérifier le nom de la directive signal forms (`[field]` ou `[formField]`) selon la version d'Angular
-- TODO
-
-
 ### Démo
 Ajouter `niveauGravite` au template `signaler-panne`.
 
 Notes:
 - le champ apparaît avec sa validation
-- on soumet une valeur que seul le back refuse : l'erreur s'affiche sous le bon champ
 - TODO
 
 
@@ -891,21 +840,6 @@ Notes:
 - TODO
 
 
-### Avant : la 409
-```json
-{
-  "type": "https://clubhub.fr/problems/etat-invalide",
-  "title": "Transition impossible",
-  "status": 409,
-  "detail": "La réservation 42 est déjà CONFIRMEE",
-  "instance": "/api/reservations/42/annulation"
-}
-```
-Notes:
-- le même format ProblemDetails qu'au chapitre 4
-- TODO
-
-
 ### La dispute
 ```xkcd
 A(point): C'est moi la source de vérité.
@@ -934,7 +868,7 @@ resa = httpResource<HalResource<Reservation>>(() => this.selfHref());
 
 annuler() {
   this.resa.value()!.follow('annuler').subscribe({
-    error: (p: ProblemDetail) => p.status === 409 && this.resa.reload(),
+    error: (e: HttpErrorResponse) => e.status === 409 && this.resa.reload(),
   });
 }
 ```

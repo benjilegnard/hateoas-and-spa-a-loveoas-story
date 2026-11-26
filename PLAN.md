@@ -19,7 +19,7 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
   - Alice : « Notre API est RESTful. »
   - Bernard : « Niveau 2, à tout casser. »
 - HATEOAS en une phrase : le serveur dit au client ce qu'il peut faire ensuite.
-- **Le contrat du couple** : HAL (`_links`, `_embedded`), HAL-FORMS (`_templates`) et ProblemDetails pour les erreurs.
+- **Le contrat du couple** : HAL (`_links`, `_embedded`) et HAL-FORMS (`_templates`).
 - **Présentation de ClubHub** : 6 rôles (visiteur, adhérent, coach, gestionnaire, arbitre, admin), des salles, des réservations et du matériel.
 - Statut de la relation : *« C'est compliqué »*.
 
@@ -90,31 +90,23 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
   - la duplication a juste déménagé dans le back
   - leçon : une seule fonction de policy, utilisée par le lien et par le contrôle
   - rappel sécurité : le front *montre*, le back *décide* (un bouton masqué n'est pas une protection)
-  - transition : et cette 403, elle ressemble à quoi ?
+  - transition : le `_template` dit que l'action existe, mais il peut aussi décrire le formulaire
 
 ---
 
-## Chapitre 4 : Présentation aux beaux-parents, formulaires et erreurs
+## Chapitre 4 : Présentation aux beaux-parents, formulaires
 
 - **Transition** : au chapitre 3, le `_template` est présent, donc l'action existe. Ici, le `_template` décrit ses champs, donc le formulaire existe.
-- **Le bug**, dans les deux sens :
-  - Alice rend le `motif` obligatoire dans le formulaire « refuser », mais celui de Bernard l'ignore : des 400 en prod
-  - en plus, chaque contrôleur renvoie son propre format d'erreur (un `{ "message": … }` ici, un `{ "error": … }` là), et Bernard parse au cas par cas
+- **Le bug** : Alice rend le `motif` obligatoire dans le formulaire « refuser », mais celui de Bernard l'ignore : des 400 en prod
 - **La dispute** :
   - « Ta validation est fausse. »
   - « Non, c'est la tienne. »
   - la vérité : il y a deux copies, donc une des deux a toujours tort
-- **Le fix, partie 1 : HAL-FORMS**
+- **Le fix : HAL-FORMS**
   - les signal forms sont générés à partir des `_templates` : `refuser`, `signaler-panne`, `creer-salle`
   - la validation vient du back : `required`, `regex`, `min` / `max` sur la capacité
   - les `options` sont statiques (gravité de la panne) ou distantes via `options.link` (sports compatibles)
-- **Le fix, partie 2 : les erreurs avec ProblemDetails (RFC 9457)**
-  - Spring : la classe `ProblemDetail` et `spring.mvc.problemdetails.enabled=true`
-  - un seul format, `application/problem+json`, avec `type`, `title`, `status`, `detail`, `instance`
-  - attention : par défaut, Spring ne met pas les erreurs par champ dans la réponse. Alice les ajoute via une extension (`errors: [{ field, message }]`)
-  - côté front : un seul intercepteur, et les erreurs par champ sont mappées sur les champs du signal form généré
-  - la 403 du chapitre 3 et la 409 du chapitre 5 utilisent le même format
-- **Démo « effet waouh »** : Alice ajoute `niveauGravite` au template `signaler-panne`, et le champ apparaît avec sa validation. On soumet une valeur que seul le back refuse, et l'erreur s'affiche sous le bon champ.
+- **Démo « effet waouh »** : Alice ajoute `niveauGravite` au template `signaler-panne`, et le champ apparaît avec sa validation.
 - **La réplique (les beaux-parents débarquent)** : la designer veut le **planning hebdomadaire des salles**, avec une grille calendrier et du drag & drop.
   - Alice : « J'ajoute `widget: 'calendar-grid'` dans le template. »
   - le back choisit alors les widgets UI : c'est la ligne rouge
@@ -124,7 +116,7 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 
 ## Chapitre 5 : Thérapie de couple, à qui appartient l'état ?
 
-- **Le bug** : Bernard met les réservations en cache dans un store global. Le gestionnaire confirme une réservation dans un autre onglet. L'adhérent voit encore « Annuler » (avec des données périmées *et des liens périmés*), clique, et reçoit une **409 Conflict** au format ProblemDetails.
+- **Le bug** : Bernard met les réservations en cache dans un store global. Le gestionnaire confirme une réservation dans un autre onglet. L'adhérent voit encore « Annuler » (avec des données périmées *et des liens périmés*), clique, et reçoit une **409 Conflict**.
 - **La dispute** :
   - Alice : « C'est moi la source de vérité. »
   - Bernard : « Alors pourquoi mon bouton met 400 ms à réagir ? Je veux de l'UI optimiste. »
@@ -145,9 +137,9 @@ Structure : un prologue, 5 chapitres (une dispute chacun), un épilogue.
 
 ## Épilogue : Mariage ou rupture ? (conclusion)
 
-- **Le contrat de mariage** : HAL + HAL-FORMS + ProblemDetails, que les deux équipes acceptent.
+- **Le contrat de mariage** : HAL + HAL-FORMS, que les deux équipes acceptent.
 - **3 avantages, pas plus** :
-  - une seule source de vérité (permissions, navigation, validation, erreurs)
+  - une seule source de vérité (permissions, navigation, validation)
   - moins de duplication entre front et back
   - un couplage faible aux URLs
 - **Quand passer son chemin** : on reprend les répliques des chapitres 1 à 5.
