@@ -288,8 +288,10 @@ Notes:
 
 
 ### Comment gérer ça ?
-[spring-hateoas](https://docs.spring.io/spring-hateoas/docs/current/reference/html/)
+- backend: [spring-hateoas](https://docs.spring.io/spring-hateoas/docs/current/reference/html/)
+- frontend: [ngrx-hateoas](https://angular-architects.github.io/ngrx-hateoas/)
 Notes:
+- mes exemples ne vont pas l'utiliser (sinon faut que je parle de signal store)
 - TODO
 
 
@@ -806,6 +808,33 @@ refusForm = form(this.model, (path) => {
 Notes:
 - signal forms générés à partir des `_templates` : `refuser`, `signaler-panne`, `creer-salle`
 - `options` statiques (gravité de la panne) ou distantes via `options.link` (sports compatibles)
+- TODO
+
+
+### Un template plus complet
+```json [|4-5|6-7|8-9|10-13]
+"_templates": {
+  "creer-salle": { "method": "POST", "target": "/api/sites/3/salles",
+    "properties": [
+      { "name": "nom", "prompt": "Nom de la salle",
+        "required": true, "maxLength": 50 },
+      { "name": "code", "prompt": "Code (ex. GY-012)",
+        "required": true, "regex": "^[A-Z]{2}-\\d{3}$" },
+      { "name": "capacite", "type": "number",
+        "min": 1, "max": 500 },
+      { "name": "sports", "prompt": "Sports compatibles",
+        "options": { "maxItems": 5,
+          "link": { "href": "/api/sports" },
+          "promptField": "libelle", "valueField": "code" } }
+    ] } }
+```
+Notes:
+- `prompt` : le libellé du champ, fourni par le back (i18n côté serveur possible)
+- `required`, `maxLength` : validation simple
+- `regex` : le format du code de salle, la même règle que le `@Pattern` côté Spring
+- `type`, `min`, `max` : un champ numérique borné
+- `options.link` : les valeurs possibles sont chargées depuis une autre ressource
+- le front ne code aucune de ces règles, il les lit
 - TODO
 
 
