@@ -38,7 +38,7 @@ Notes:
 
 - On renvoie du<!-- .element class="fragment"--> `JSON` sur du protocole `HTTP`
 - Noms au pluriel dans tes URLs (<!-- .element class="fragment"-->`/users`, pas `/getUsers`)
-- <!-- .element class="fragment"--> On fait du`GET` pour lire et `POST`... pour tout le reste
+- On fait <!-- .element class="fragment"-->  du `GET` pour lire et `POST` ... pour tout le reste
 - Erreurs renvoyées en<!-- .element class="fragment"--> `200 OK` avec un corps de réponse :
 
 ```json
