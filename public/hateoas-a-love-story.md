@@ -315,8 +315,7 @@ sequenceDiagram
 ```
 Notes:
 - Alice réorganise l'API, vendredi 17h
-- les URLs codées en dur de Bernard cassent en prod
-- TODO
+- décide de déplacer / terrains dans une sous-ressources
 
 
 ### Avant : Angular
@@ -330,8 +329,9 @@ export class TerrainService {
 }
 ```
 Notes:
+- les URLs codées en dur de Bernard cassent en prod
 - une URL en dur, copiée depuis le Swagger
-- TODO
+- sans communication, ça péte
 
 
 ### La dispute
@@ -342,6 +342,26 @@ A(shrug): Tu n'étais pas censé la connaître.
 Notes:
 - TODO
 - 
+
+
+### La racine : `GET /api`
+```json [|3|4-8]
+{
+  "_links": {
+    "self": { "href": "/api" },
+    "sites": { "href": "/api/sites" },
+    "equipements": { "href": "/api/equipements" },
+    "reservations": { "href": "/api/reservations" },
+    "adherents": { "href": "/api/adherents" },
+    "profil": { "href": "/api/moi" }
+  }
+}
+```
+Notes:
+- un seul point d'entrée : `/api`, comme la page d'accueil d'un site web
+- la liste des ressources disponibles, chacune avec sa relation (`rel`)
+- le front ne connaît que les noms des relations, pas les URLs
+- la liste dépend du rôle de l'utilisateur connecté
 
 
 ### Le fix : Spring
