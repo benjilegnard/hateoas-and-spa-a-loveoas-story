@@ -87,7 +87,15 @@ iframe {
   }
 }
 
-// code blocks 
+// print-pdf: many PDF viewers can't render text clipping (background-clip: text),
+// so use a plain color instead of the gradient
+html.reveal-print .reveal li>code {
+  background-image: none;
+  -webkit-text-fill-color: $mauve;
+  color: $mauve;
+}
+
+// code blocks
 .reveal pre>code,
 .reveal blockquote {
   background-color: $base;
