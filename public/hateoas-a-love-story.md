@@ -1014,7 +1014,7 @@ Notes:
 ### Pour conclure
 
 - HATEOAS: curseur entre « back source de vérité », « API orientées métier » et « front autonome »<!-- .element class="fragment" -->
-- à adopter pour le générique et le piloté-par-permissions, à éviter pour le sur-mesure<!-- .element class="fragment" -->
+- à adopter pour le générique, le CRUD, et le piloté-par-permissions, à éviter pour le sur-mesure<!-- .element class="fragment" -->
 - suivre les liens, pas les URLs; afficher ce que le back autorise<!-- .element class="fragment" -->
 - on passe de HATEOAS uniquement au niveau « client d'API » à HATEOAS au niveau de la gestion d'état / formulaires<!-- .element class="fragment" -->
 Notes:
@@ -1032,6 +1032,7 @@ Notes:
 ```
 Notes:
 - Bernard sait quoi en faire
+- évidemment tout ceci n'était qu'une allégorie, ne datez pas vos collègues, soyez full-stack
 - Attention aux RH
 - TODO
 
@@ -1057,9 +1058,19 @@ Notes:
 - police XKCD sous licence CC BY-NC 3.0 récupérée de <https://github.com/ipython/xkcd-font>
 
 
-### Slides
-<https://github.com/benjilegnard/hateoas-and-spa-a-loveoas-story/>
+### Slides & feedback
 
-<img src="qrcodes/github-slides.png" class="qrcode"/>
+<div style="display:flex; flex-direction:row;justify-content:space-between;">
+  <a href="https://github.com/benjilegnard/hateoas-and-spa-a-loveoas-story">
+    <img src="qrcodes/github-slides.png" class="qrcode"/>
+    <br/>
+    ⬆️ Slides
+  </a>
 
+  <a href="https://openfeedback.io/sBSRvQdfgZv87UJ1Zr8p/2026-11-27/df26-022">
+    <img src="qrcodes/devfest-paris-2026.png" class="qrcode"/>
+    <br/>
+    ⬆️ Vos Avis
+  </a>
+</div>
 
