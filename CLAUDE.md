@@ -19,7 +19,7 @@ There are no tests and no linter. `tsc` with strict settings (`noUncheckedIndexe
 ## Where the content lives
 
 - `public/hateoas-a-love-story.md` holds **all the slides**. `index.html` loads it through reveal.js's Markdown plugin, which uses these separators:
-  - `---` at the start of a line: new horizontal slide (chapter)
+  - tree blank lines (`^\n\n\n` at the start of a line: new horizontal slide (chapter)
   - a blank line followed by another blank line (`^\n\n`): new vertical slide
   - `Notes:` on its own line: speaker notes for the slide
   - fragments and classes use reveal comments: `<!-- .element class="fragment"-->`

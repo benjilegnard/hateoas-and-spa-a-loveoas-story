@@ -138,7 +138,7 @@ Notes:
 - gros problème c'est l'interface uniforme
 
 
----
+
 ## Prologue : La rencontre
 - Alice, lead dev back <!-- .element class="fragment"-->(🍃 Spring Boot)
 - Bernard, lead dev front<!-- .element class="fragment"--> ( 🅰️ Angular)
@@ -293,7 +293,7 @@ Notes:
 - TODO
 
 
----
+
 ## Chapitre 1 : Premier rendez-vous
 Liens, découvrabilité et `_embedded`
 
@@ -463,9 +463,10 @@ Notes:
 - changements non-cassants entre back/front 
 - bien pour le crud a l'échelle
 Notes:
-- 
+- faut vraiment en avoir besoin 
 
----
+
+
 ## Chapitre 2 : On emménage ensemble
 La pagination
 
@@ -577,7 +578,7 @@ Notes:
 - TODO
 
 
----
+
 ## Chapitre 3 : Crise de confiance
 Les permissions
 
@@ -713,7 +714,7 @@ Notes:
 - TODO
 
 
----
+
 ## Chapitre 4 : Présentation aux beaux-parents
 Formulaires
 
@@ -833,7 +834,7 @@ Notes:
 - TODO
 
 
----
+
 ## Chapitre 5 : Thérapie de couple
 À qui appartient l'état ?
 
@@ -928,7 +929,7 @@ Notes:
 - TODO
 
 
----
+
 ## Épilogue : Mariage ou rupture ?
 
 Notes:
